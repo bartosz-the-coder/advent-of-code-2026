@@ -1,6 +1,3 @@
 node_modules/
 *.log
 .DS_Store
-
-# Puzzle inputs are personal to each account and shouldn't be shared
-input.txt
