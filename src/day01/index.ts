@@ -1,12 +1,17 @@
 import { readInput } from "../utils.ts";
 
-export function part1(input: string): number | string {
-  const numbers = input.split("\n").map(Number);
-  const groups = numbers.reduce((acc, num) => {
+const parseIds = (input: string) => input.split("\n").map(Number);
+
+const groupByFrequency = (ids: number[]) =>
+  ids.reduce((acc, num) => {
     if (acc.has(num)) acc.set(num, acc.get(num)! + 1);
     else acc.set(num, 1);
     return acc;
   }, new Map<number, number>());
+
+export function part1(input: string): number | string {
+  const numbers = parseIds(input);
+  const groups = groupByFrequency(numbers);
 
   return Array.from(groups.entries())
     .sort(([, a], [, b]) => b - a) // sort by frequency descending
@@ -15,7 +20,13 @@ export function part1(input: string): number | string {
 }
 
 export function part2(input: string): number | string {
-  return 0;
+  const numbers = parseIds(input);
+  const groups = groupByFrequency(numbers);
+
+  return Array.from(groups.entries())
+    .sort(([, a], [, b]) => a - b) // sort by frequency ascending
+    .slice(0, 3) // get top 3
+    .reduce((acc, [num]) => acc * num, 1); // multiply the numbers
 }
 
 if (import.meta.main) {
