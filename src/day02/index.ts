@@ -1,6 +1,14 @@
 import { readInput } from "../utils.ts";
 
 const PATH_PATTERN = "roygbv";
+const COLOR_ORDER: Record<string, number> = {
+  r: 6,
+  v: 5,
+  b: 4,
+  g: 3,
+  y: 2,
+  o: 1,
+};
 
 export function part1(input: string): number | string {
   let path = PATH_PATTERN;
@@ -18,7 +26,15 @@ export function part1(input: string): number | string {
 }
 
 export function part2(input: string): number | string {
-  return 0;
+  const rearrange = (input: string) =>
+    Array.from(input)
+      .sort((a, b) => {
+        const one = COLOR_ORDER[a];
+        const other = COLOR_ORDER[b];
+        return Number(other) - Number(one);
+      })
+      .join("");
+  return part1(rearrange(input));
 }
 
 if (import.meta.main) {
