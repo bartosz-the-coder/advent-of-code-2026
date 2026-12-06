@@ -1,7 +1,20 @@
 import { readInput } from "../utils.ts";
 
+const PATH_PATTERN = "roygbv";
+
 export function part1(input: string): number | string {
-  return 0;
+  let path = PATH_PATTERN;
+  let distance = 0;
+
+  for (const char of input) {
+    let index = path.indexOf(char, distance + 1);
+    if (index === -1) {
+      path += PATH_PATTERN;
+    }
+    distance = path.indexOf(char, distance + 1);
+  }
+
+  return distance;
 }
 
 export function part2(input: string): number | string {
