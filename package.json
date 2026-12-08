@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node scripts/start.ts",
+    "test": "node --test",
     "typecheck": "tsc"
   },
   "devDependencies": {

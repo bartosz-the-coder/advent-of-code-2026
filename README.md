@@ -33,6 +33,14 @@ This runs `src/day01/index.ts` (any day from 1 to 25). You can also run a file d
 
 Each day exports `part1(input)` and `part2(input)` so they can be tested against the example input, and prints both answers when run directly.
 
+## Tests
+
+Each day has an `index.test.ts` next to its solution. New days start with `it.todo` placeholders; fill in the puzzle's example input and expected answer.
+
+```bash
+pnpm test
+```
+
 ## Type checking
 
 ```bash
