@@ -1,7 +1,7 @@
 import { readInput } from "../utils.ts";
 
 const parseInput = (input: string) => {
-  return input.split("\n");
+  return;
 };
 
 function isValid(barcode: string, p: number): boolean {
@@ -36,13 +36,13 @@ function getMinCost(barcode: string): number {
   return p;
 }
 export function part1(input: string): number | string {
-  const barcodes = parseInput(input);
+  const barcodes = input.split("\n");
   return barcodes.reduce((acc, barcode) => acc + getMinCost(barcode), 0);
 }
 
 export function part2(input: string): number | string {
-  const barcodes = parseInput(input);
-  return 0;
+  const barcodes = input.replaceAll("\n", "");
+  return getMinCost(barcodes);
 }
 
 if (import.meta.main) {
